@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import styled from 'styled-components';
 import toast from 'react-hot-toast';
 import { FaWhatsapp } from 'react-icons/fa';
-import { FiClock, FiFileText, FiVideo, FiXCircle, FiRotateCcw } from 'react-icons/fi';
+import { FiActivity, FiClock, FiFileText, FiVideo, FiXCircle, FiRotateCcw } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 import api, { errorMsg } from '../../api';
 import { useAuth } from '../../context/AuthContext';
@@ -88,6 +88,7 @@ export default function TurnoModal({ turnoId, inicial, onClose, onSaved }) {
     duracion_min: turnoId ? '' : p?.duracion_turno_min || '',
     observaciones: '',
     es_virtual: false,
+    es_estudio: false,
   };
   });
 
@@ -110,6 +111,7 @@ export default function TurnoModal({ turnoId, inicial, onClose, onSaved }) {
         duracion_min: data.duracion_min,
         observaciones: data.observaciones || '',
         es_virtual: !!Number(data.es_virtual),
+        es_estudio: !!Number(data.es_estudio),
       });
     });
 
@@ -185,6 +187,7 @@ export default function TurnoModal({ turnoId, inicial, onClose, onSaved }) {
       duracion_min: Number(form.duracion_min) || undefined,
       observaciones: form.observaciones,
       es_virtual: form.es_virtual,
+      es_estudio: form.es_estudio,
       sobreturno,
     };
     try {
@@ -290,6 +293,11 @@ export default function TurnoModal({ turnoId, inicial, onClose, onSaved }) {
                   {!!Number(turno.es_virtual) && (
                     <Badge $color="#0891b2">
                       <FiVideo style={{ verticalAlign: '-2px' }} /> Virtual
+                    </Badge>
+                  )}
+                  {!!Number(turno.es_estudio) && (
+                    <Badge $color="#7c3aed">
+                      <FiActivity style={{ verticalAlign: '-2px' }} /> Estudio
                     </Badge>
                   )}
                   {usuario.profesional_id && (
@@ -434,6 +442,16 @@ export default function TurnoModal({ turnoId, inicial, onClose, onSaved }) {
                   disabled={cancelado}
                 />
                 <FiVideo /> Turno virtual (videollamada)
+              </Check>
+
+              <Check style={{ gridColumn: '1 / -1' }}>
+                <input
+                  type="checkbox"
+                  checked={form.es_estudio}
+                  onChange={(e) => setForm({ ...form, es_estudio: e.target.checked })}
+                  disabled={cancelado}
+                />
+                <FiActivity /> Estudio (no es una consulta común)
               </Check>
 
               <Field label="Observaciones" style={{ gridColumn: '1 / -1' }}>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { FaWhatsapp } from 'react-icons/fa';
-import { FiSearch, FiVideo } from 'react-icons/fi';
+import { FiActivity, FiSearch, FiVideo } from 'react-icons/fi';
 import api, { errorMsg } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useDatos } from '../context/DatosContext';
@@ -116,6 +116,11 @@ export default function Turnos() {
                         {!!Number(tu.es_virtual) && (
                           <Badge $color="#0891b2" style={{ marginLeft: 6 }}>
                             <FiVideo style={{ verticalAlign: '-2px' }} /> Virtual
+                          </Badge>
+                        )}
+                        {!!Number(tu.es_estudio) && (
+                          <Badge $color="#7c3aed" style={{ marginLeft: 6 }}>
+                            <FiActivity style={{ verticalAlign: '-2px' }} /> Estudio
                           </Badge>
                         )}
                       </td>
